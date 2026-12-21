@@ -1,0 +1,1366 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html><head></head><body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h1>Treasure Hunt Game Notebook<a rel="noopener" class="anchor-link" href="#Treasure-Hunt-Game-Notebook">&#182;</a></h1><h2>Read and Review Your Starter Code<a rel="noopener" class="anchor-link" href="#Read-and-Review-Your-Starter-Code">&#182;</a></h2><p>The theme of this project is a popular treasure hunt game in which the player needs to find the treasure before the pirate does. While you will not be developing the entire game, you will write the part of the game that represents the intelligent agent, which is a pirate in this case. The pirate will try to find the optimal path to the treasure using deep Q-learning.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-success" style="color:black;">
+<b>To Begin:</b> Use this <b>TreasureHuntGame_starterCode.ipynb</b> file to complete your assignment. 
+<br/><br/>
+You have been provided with two Python classes and this notebook to help you with this assignment. The first class, <b>TreasureMaze.py</b>, represents the environment, which includes a maze object defined as a matrix. The second class, <b>GameExperience.py</b>, stores the episodes – that is, all the states that come in between the initial state and the terminal state. This is later used by the agent for learning by experience, called &quot;exploration&quot;. This notebook shows how to play a game. Your task is to complete the deep Q-learning implementation in the qtrain() function for which a skeleton implementation has been provided. 
+</div>
+<br/>
+<div class="alert alert-block alert-info" style="color:black;">
+<b>NOTE: </b>The code block you will need to complete will have <b>#TODO</b> as a header.
+<br/> First, read and review the next few code and instruction blocks to understand the code that you have been given.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-warning" style="color: #333333;">
+<b>Installations</b> The following command will install the necessary Python libraries to necessary to run this application. If you see a &quot;[notice] A new release of pip is available: 23.1.2 -&gt; 25.2&quot; at the end of the installation, you may disregard that statement. 
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output">
+<pre>Requirement already satisfied: numpy==1.26.4 in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from -r requirements.txt (line 1)) (1.26.4)
+Requirement already satisfied: keras in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from -r requirements.txt (line 2)) (3.4.1)
+Requirement already satisfied: absl-py in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from keras-&gt;-r requirements.txt (line 2)) (2.1.0)
+Requirement already satisfied: rich in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from keras-&gt;-r requirements.txt (line 2)) (13.7.1)
+Requirement already satisfied: namex in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from keras-&gt;-r requirements.txt (line 2)) (0.0.8)
+Requirement already satisfied: h5py in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from keras-&gt;-r requirements.txt (line 2)) (3.11.0)
+Requirement already satisfied: optree in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from keras-&gt;-r requirements.txt (line 2)) (0.12.1)
+Requirement already satisfied: ml-dtypes in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from keras-&gt;-r requirements.txt (line 2)) (0.4.0)
+Requirement already satisfied: packaging in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from keras-&gt;-r requirements.txt (line 2)) (24.1)
+Requirement already satisfied: typing-extensions&gt;=4.5.0 in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from optree-&gt;keras-&gt;-r requirements.txt (line 2)) (4.12.2)
+Requirement already satisfied: markdown-it-py&gt;=2.2.0 in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from rich-&gt;keras-&gt;-r requirements.txt (line 2)) (3.0.0)
+Requirement already satisfied: pygments&lt;3.0.0,&gt;=2.13.0 in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from rich-&gt;keras-&gt;-r requirements.txt (line 2)) (2.18.0)
+Requirement already satisfied: mdurl~=0.1 in /home/codio/.pyenv/versions/3.11.9/lib/python3.11/site-packages (from markdown-it-py&gt;=2.2.0-&gt;rich-&gt;keras-&gt;-r requirements.txt (line 2)) (0.1.2)
+
+<span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> A new release of pip is available: <span class="ansi-red-fg">24.1.2</span> -&gt; <span class="ansi-green-fg">26.2.1</span>
+<span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> To update, run: <span class="ansi-green-fg">pip install --upgrade pip</span>
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h2>Tensorflow CPU Acceleration Warning</h2>
+<div class="alert alert-block alert-danger" style="color: #333333;">
+<b>GPU/CUDA/Memory Warnings/Errors:</b> You may receive some errors referencing that GPUs will not be used, CUDA could not be found, or free system memory allocation errors. These and a few others, are standard errors that can be ignored here as they are environment based.<br/><br/>
+<b>Example messages:</b>
+<ul>
+<li>oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders</li>
+<li>WARNING: All log messages before absl::InitializeLog() is called are written to STDERR</li>
+</ul></div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">print_function</span>
+<span class="kn">import</span> <span class="nn">os</span><span class="o">,</span> <span class="nn">sys</span><span class="o">,</span> <span class="nn">time</span><span class="o">,</span> <span class="nn">datetime</span><span class="o">,</span> <span class="nn">json</span><span class="o">,</span> <span class="nn">random</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>
+<span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">clone_model</span>
+<span class="kn">from</span> <span class="nn">keras.models</span> <span class="kn">import</span> <span class="n">Sequential</span>
+<span class="kn">from</span> <span class="nn">keras.layers</span> <span class="kn">import</span> <span class="n">Dense</span><span class="p">,</span> <span class="n">Activation</span><span class="p">,</span> <span class="n">PReLU</span>
+<span class="kn">from</span> <span class="nn">keras.optimizers</span> <span class="kn">import</span> <span class="n">SGD</span> <span class="p">,</span> <span class="n">Adam</span><span class="p">,</span> <span class="n">RMSprop</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">from</span> <span class="nn">TreasureMaze</span> <span class="kn">import</span> <span class="n">TreasureMaze</span>
+<span class="kn">from</span> <span class="nn">GameExperience</span> <span class="kn">import</span> <span class="n">GameExperience</span>
+<span class="o">%</span><span class="k">matplotlib</span> inline
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h2> Maze Object Generation</h2>
+<div class="alert alert-block alert-info" style="color:black;">
+<b>NOTE:</b>  The following code block contains an 8x8 matrix that will be used as a maze object:
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">maze</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">0.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">,</span>  <span class="mf">1.</span><span class="p">]</span>
+<span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h2>Helper Functions and Global Variables</h2>
+<div class="alert alert-block alert-info" style="color:black;">
+This <b>show()</b> helper function allows a visual representation of the maze object:
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[8]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">show</span><span class="p">(</span><span class="n">qmaze</span><span class="p">):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="s1">&#39;on&#39;</span><span class="p">)</span>
+    <span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">maze</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">nrows</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([])</span>
+    <span class="n">canvas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">qmaze</span><span class="o">.</span><span class="n">maze</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span><span class="p">,</span><span class="n">col</span> <span class="ow">in</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">visited</span><span class="p">:</span>
+        <span class="n">canvas</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.6</span>
+    <span class="n">pirate_row</span><span class="p">,</span> <span class="n">pirate_col</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">state</span>
+    <span class="n">canvas</span><span class="p">[</span><span class="n">pirate_row</span><span class="p">,</span> <span class="n">pirate_col</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.3</span>   <span class="c1"># pirate cell</span>
+    <span class="n">canvas</span><span class="p">[</span><span class="n">nrows</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">ncols</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.9</span> <span class="c1"># treasure cell</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">img</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<p>The <b>pirate agent</b> can move in four directions: left, right, up, and down.</p>
+<div class="alert alert-block alert-warning" style="color:black;">
+<b>Note:</b> While the agent primarily learns by experience through exploitation, often, the agent can choose to explore the environment to find previously undiscovered paths. This is called &quot;exploration&quot; and is defined by epsilon. This value is the <b>EXPLORATION</b> values from the Cartpole assignment. The hyperparameters are provided here and used in the <b>qtrain()</b> method. 
+You are encouraged to try various values for the exploration factor and see how the algorithm performs.
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[9]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">LEFT</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">UP</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">RIGHT</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">DOWN</span> <span class="o">=</span> <span class="mi">3</span>
+
+
+<span class="c1"># Exploration factor</span>
+<span class="n">epsilon</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">epsilon_min</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span class="n">epsilon_decay</span> <span class="o">=</span> <span class="mf">0.995</span>
+<span class="n">patience</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="c1"># Actions dictionary</span>
+<span class="n">actions_dict</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">LEFT</span><span class="p">:</span> <span class="s1">&#39;left&#39;</span><span class="p">,</span>
+    <span class="n">UP</span><span class="p">:</span> <span class="s1">&#39;up&#39;</span><span class="p">,</span>
+    <span class="n">RIGHT</span><span class="p">:</span> <span class="s1">&#39;right&#39;</span><span class="p">,</span>
+    <span class="n">DOWN</span><span class="p">:</span> <span class="s1">&#39;down&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">num_actions</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">actions_dict</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<p>The sample code block and output below show creating a maze object and performing one action (DOWN), which returns the reward. The resulting updated environment is visualized.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[10]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">qmaze</span> <span class="o">=</span> <span class="n">TreasureMaze</span><span class="p">(</span><span class="n">maze</span><span class="p">)</span>
+<span class="n">canvas</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">game_over</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">DOWN</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;reward=&quot;</span><span class="p">,</span> <span class="n">reward</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">qmaze</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output">
+<pre>reward= -0.04
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[10]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult">
+<pre>&lt;matplotlib.image.AxesImage at 0x71b98cdad3d0&gt;</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output">
+<img alt="No description has been provided for this image" src="javascript://"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-warning" style="color:black;">
+<b>NOTE:</b> This <b>play_game()</b> function simulates a full game based on the provided trained model. The other parameters include the TreasureMaze object, the starting position of the pirate and max amount of steps to make sure the code does not get stuck in a loop.
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[11]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">play_game</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qmaze</span><span class="p">,</span> <span class="n">pirate_cell</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">qmaze</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">pirate_cell</span><span class="p">)</span>
+    <span class="n">envstate</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">observe</span><span class="p">()</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">max_steps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">max_steps</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span> <span class="o">*</span> <span class="mi">4</span>  <span class="c1"># safety cutoff</span>
+
+    <span class="k">while</span> <span class="n">steps</span> <span class="o">&lt;</span> <span class="n">max_steps</span><span class="p">:</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">envstate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">q_values</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="n">action</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">q_values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="n">envstate</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">game_status</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+        <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="k">if</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s1">&#39;win&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s1">&#39;lose&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">return</span> <span class="kc">False</span>  <span class="c1"># timed out with no result</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-warning" style="color:black;">
+<b>Note: </b>
+    This <b>completion_check()</b> function helps you to determine whether the pirate can win any game at all. If your maze is not well designed, the pirate may not win any game at all. In this case, your training would not yield any result. The provided maze in this notebook ensures that there is a path to win and you can run this method to check.
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[12]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">completion_check</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">maze_or_qmaze</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="c1"># Accept either raw numpy maze or TreasureMaze instance</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">maze_or_qmaze</span><span class="p">,</span> <span class="n">TreasureMaze</span><span class="p">):</span>
+        <span class="n">qmaze</span> <span class="o">=</span> <span class="n">maze_or_qmaze</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">qmaze</span> <span class="o">=</span> <span class="n">TreasureMaze</span><span class="p">(</span><span class="n">maze_or_qmaze</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">free_cells</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">valid_actions</span><span class="p">(</span><span class="n">cell</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">play_game</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qmaze</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="n">max_steps</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-warning" style="color:black;">
+<b>Note: </b>
+The <b>build_model()</b> function in the block below will build the neural network model. Review the code and note the number of layers, as well as the activation, optimizer, and loss functions that are used to train the model.
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[13]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">build_model</span><span class="p">(</span><span class="n">maze</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span><span class="p">,)))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">PReLU</span><span class="p">())</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">PReLU</span><span class="p">())</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">num_actions</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s1">&#39;adam&#39;</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s1">&#39;mse&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-warning" style="color:black;">
+<b>Note:</b>
+    This <b>train_step()</b> helper function in the block below is used to help predict Q-values (quality values) in the current modelto see how good each action is in a given state and improve the Q-network by reducing the gap between what is predicted and what should have been predicted. 
+</div>
+<br/>
+<div class="alert alert-block alert-info" style="color:black;">
+If you&#39;re interested in reading up on the <i>@tf.function</i>, which is a decorator for Tensorflow to run this code into a TensorFlow computation graph, please refer to this link: <a rel="noopener" href="https://www.tensorflow.org/guide/intro_to_graphs">https://www.tensorflow.org/guide/intro_to_graphs</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h2>Tensorflow GPU Warning</h2>
+<div class="alert alert-block alert-danger" style="color: #333333;">
+    You will see a <b>warning in red</b> &quot;INTERNAL: CUDA Runtime error: Failed call to cudaGetRuntimeVersion: Error loading CUDA libraries. GPU will not be used.&quot;. This is simply coming from <b>Tensorflow skipping using GPU for this assignment.</b>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[14]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">MeanSquaredError</span><span class="p">()</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">optimizers</span><span class="o">.</span><span class="n">Adam</span><span class="p">()</span>
+
+<span class="nd">@tf</span><span class="o">.</span><span class="n">function</span>
+<span class="k">def</span> <span class="nf">train_step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">()</span> <span class="k">as</span> <span class="n">tape</span><span class="p">:</span>
+        <span class="n">q_values</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">q_values</span><span class="p">)</span>
+    <span class="n">grads</span> <span class="o">=</span> <span class="n">tape</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">)</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">apply_gradients</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">grads</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">loss</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output">
+<pre>WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1787020690.514053     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.564553     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.566206     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.569263     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.570834     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.572351     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.762095     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.763803     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+I0000 00:00:1787020690.765346     349 cuda_executor.cc:1015] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h1>#TODO: Complete the Q-Training Algorithm Code Block<a rel="noopener" class="anchor-link" href="#%23TODO:-Complete-the-Q-Training-Algorithm-Code-Block">&#182;</a></h1><div class="alert alert-block alert-info" style="color:black;">
+    This is your deep Q-learning implementation. The goal of your deep Q-learning implementation is to find the best possible navigation sequence that results in reaching the treasure cell while maximizing the reward. In your implementation, you need to determine the optimal number of epochs to achieve a 100% win rate.
+</div>
+<b>Pseudocode:</b>
+<br/>
+    For each epoch:
+        Reset the environment at a random starting cell
+        agent_cell = randomly select a free cell
+        <br/>
+<b>Hint:</b> Review the reset method in the TreasureMaze.py class.
+
+<pre><code>    Set the initial environment state
+    env_state should reference the environment&#39;s current state
+    Hint: Review the observe method in the TreasureMaze.py class.
+
+    While game status is not game over:
+       previous_envstate = env_state
+        Decide on an action:
+            - If possible, take a random valid exploration action and 
+              randomly choose action (left, right, up, down)
+              and assign it to an action variable
+            - Else, pick the best exploitation action from the model and assign it to an action variable
+              Hint: Review the predict method in the GameExperience.py class.
+
+       Retrieve the values below from the act() method.
+       env_state, reward, game_status = qmaze.act(action)
+       Hint: Review the act method in the TreasureMaze.py class.
+
+        Track the wins and losses from the game_status using win_history 
+     
+       Store the episode below in the Experience replay object
+       episode = [previous_envstate, action, reward, envstate, game_status]
+       Hint: Review the remember method in the GameExperience.py class.
+    
+       Train neural network model and evaluate loss
+       Hint: Call GameExperience.get_data to retrieve training data (input and target) 
+       and pass to the train_step method and assign it to batch_loss and append to the loss variable
+    
+  If the win rate is above the threshold and your model passes the completion check, that would be your epoch.</code></pre>
+<p>Note: A 100% win rate <b>DOES NOT EXPLICITLY MEAN</b> that you have solved the maze. It simply indicates that during the last evaluation, the pirate <i>happened</i> to get to the treasure. Be sure to utilise the <b>completion_check()</b> function to validate your pirate found the treasure at every starting point and consistently!</p>
+<p><b> You will need to complete the section starting with #START_HERE. Please use the pseudocode above as guidance. </b></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[15]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">random</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>
+
+
+<span class="k">def</span> <span class="nf">qtrain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qmaze</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">max_memory</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">data_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+           <span class="n">win_rate_threshold</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">history_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+           <span class="n">epsilon</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">epsilon_min</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">epsilon_decay</span><span class="o">=</span><span class="mf">0.995</span><span class="p">,</span>
+           <span class="n">target_update_frequency</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Train a Q-learning model to solve the Treasure Hunt maze.&quot;&quot;&quot;</span>
+
+    <span class="c1"># Create a separate target network from the current model.</span>
+    <span class="n">target_model</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">clone_model</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">target_model</span><span class="o">.</span><span class="n">set_weights</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">())</span>
+
+    <span class="c1"># Store experiences using both the online model and target model.</span>
+    <span class="n">experience</span> <span class="o">=</span> <span class="n">GameExperience</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+        <span class="n">target_model</span><span class="o">=</span><span class="n">target_model</span><span class="p">,</span>
+        <span class="n">max_memory</span><span class="o">=</span><span class="n">max_memory</span>
+    <span class="p">)</span>
+
+    <span class="n">win_history</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
+        <span class="c1"># Select a random starting cell and reset the maze.</span>
+        <span class="n">pirate_cell</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">qmaze</span><span class="o">.</span><span class="n">free_cells</span><span class="p">)</span>
+        <span class="n">qmaze</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">pirate_cell</span><span class="p">)</span>
+
+        <span class="c1"># Observe the initial environment state.</span>
+        <span class="n">envstate</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">observe</span><span class="p">()</span>
+        <span class="n">game_status</span> <span class="o">=</span> <span class="s2">&quot;not_over&quot;</span>
+
+        <span class="k">while</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s2">&quot;not_over&quot;</span><span class="p">:</span>
+            <span class="n">previous_envstate</span> <span class="o">=</span> <span class="n">envstate</span>
+
+            <span class="c1"># Epsilon-greedy action selection.</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">epsilon</span><span class="p">:</span>
+                <span class="n">action</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">qmaze</span><span class="o">.</span><span class="n">valid_actions</span><span class="p">())</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">q_values</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
+                    <span class="n">previous_envstate</span><span class="p">,</span>
+                    <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span>
+                <span class="p">)</span>
+                <span class="n">action</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">q_values</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+            <span class="c1"># Apply the action and observe the next state.</span>
+            <span class="n">envstate</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">game_status</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+
+            <span class="c1"># Store the transition in replay memory.</span>
+            <span class="n">experience</span><span class="o">.</span><span class="n">remember</span><span class="p">(</span>
+                <span class="p">[</span>
+                    <span class="n">previous_envstate</span><span class="p">,</span>
+                    <span class="n">action</span><span class="p">,</span>
+                    <span class="n">reward</span><span class="p">,</span>
+                    <span class="n">envstate</span><span class="p">,</span>
+                    <span class="n">game_status</span> <span class="o">==</span> <span class="s2">&quot;win&quot;</span> <span class="ow">or</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s2">&quot;lose&quot;</span>
+                <span class="p">]</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Train only after enough experiences have been collected.</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">experience</span><span class="o">.</span><span class="n">memory</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">data_size</span><span class="p">:</span>
+                <span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">experience</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">data_size</span><span class="p">)</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">train_on_batch</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
+
+        <span class="c1"># Track whether the episode ended in a win or a loss.</span>
+        <span class="k">if</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s2">&quot;win&quot;</span><span class="p">:</span>
+            <span class="n">win_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s2">&quot;lose&quot;</span><span class="p">:</span>
+            <span class="n">win_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># Decay epsilon while preserving a minimum amount of exploration.</span>
+        <span class="n">epsilon</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">epsilon_min</span><span class="p">,</span> <span class="n">epsilon</span> <span class="o">*</span> <span class="n">epsilon_decay</span><span class="p">)</span>
+
+        <span class="c1"># Periodically synchronize the target model with the online model.</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">epoch</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">target_update_frequency</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">target_model</span><span class="o">.</span><span class="n">set_weights</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">())</span>
+
+        <span class="c1"># Evaluate the recent win rate.</span>
+        <span class="n">recent_history</span> <span class="o">=</span> <span class="n">win_history</span><span class="p">[</span><span class="o">-</span><span class="n">history_size</span><span class="p">:]</span>
+        <span class="k">if</span> <span class="n">recent_history</span><span class="p">:</span>
+            <span class="n">win_rate</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">recent_history</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">recent_history</span><span class="p">)</span>
+
+            <span class="c1"># Stop training when the required win rate is reached</span>
+            <span class="c1"># and completion_check confirms that the maze is solved.</span>
+            <span class="k">if</span> <span class="n">win_rate</span> <span class="o">&gt;=</span> <span class="n">win_rate_threshold</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">completion_check</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qmaze</span><span class="p">):</span>
+                    <span class="nb">print</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;Maze solved at epoch </span><span class="si">{</span><span class="n">epoch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> &quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot;with win rate </span><span class="si">{</span><span class="n">win_rate</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="p">)</span>
+                    <span class="k">break</span>
+
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">win_history</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h2>Test Your Model<a rel="noopener" class="anchor-link" href="#Test-Your-Model">&#182;</a></h2><p>Now we will start testing the deep Q-learning implementation. To begin, select <strong>Cell</strong>, then <strong>Run All</strong> from the menu bar. This will run your notebook. As it runs, you should see output begin to appear beneath the next few cells. The code below creates an <b>instance</b> of TreasureMaze. This does not show your actual training done.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[16]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">Sequential</span>
+<span class="kn">from</span> <span class="nn">tensorflow.keras.layers</span> <span class="kn">import</span> <span class="n">Dense</span><span class="p">,</span> <span class="n">Flatten</span><span class="p">,</span> <span class="n">PReLU</span>
+<span class="kn">from</span> <span class="nn">tensorflow.keras.optimizers</span> <span class="kn">import</span> <span class="n">Adam</span>
+
+<span class="k">def</span> <span class="nf">build_model</span><span class="p">(</span><span class="n">maze</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span><span class="p">,)))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">PReLU</span><span class="p">())</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">PReLU</span><span class="p">())</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">num_actions</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s1">&#39;adam&#39;</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s1">&#39;mse&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[17]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">qtrain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">maze</span><span class="p">,</span> <span class="o">**</span><span class="n">opt</span><span class="p">):</span>
+    <span class="c1"># Exploration factor</span>
+    <span class="k">global</span> <span class="n">epsilon</span> 
+
+    <span class="c1"># Number of epochs</span>
+    <span class="n">n_epoch</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;n_epoch&#39;</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="c1"># Maximum memory to store episodes</span>
+    <span class="n">max_memory</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;max_memory&#39;</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="c1"># Maximum data size for training</span>
+    <span class="n">data_size</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;data_size&#39;</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+
+    <span class="c1"># Initialize environment</span>
+    <span class="n">qmaze</span> <span class="o">=</span> <span class="n">TreasureMaze</span><span class="p">(</span><span class="n">maze</span><span class="p">)</span>
+
+    <span class="c1"># Setup target network for GameExperience</span>
+    <span class="n">target_model</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">clone_model</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">target_model</span><span class="o">.</span><span class="n">set_weights</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">())</span>
+
+    <span class="c1"># Initialize experience replay object</span>
+    <span class="c1"># Note: Requires both model and target_model</span>
+    <span class="n">experience</span> <span class="o">=</span> <span class="n">GameExperience</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">target_model</span><span class="p">,</span> <span class="n">max_memory</span><span class="o">=</span><span class="n">max_memory</span><span class="p">)</span>
+
+    <span class="n">win_history</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># history of win/lose game</span>
+    <span class="n">hsize</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">maze</span><span class="o">.</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span>   <span class="c1"># history window size</span>
+    <span class="n">win_rate</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Main training loop</span>
+    <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_epoch</span><span class="p">):</span>
+        <span class="c1"># Reset environment at a random free cell</span>
+        <span class="n">pirate_cell</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">qmaze</span><span class="o">.</span><span class="n">free_cells</span><span class="p">)</span>
+        <span class="n">qmaze</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">pirate_cell</span><span class="p">)</span>
+        
+        <span class="n">envstate</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">observe</span><span class="p">()</span>
+        <span class="n">game_over</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">n_episodes</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">game_over</span><span class="p">:</span>
+            <span class="n">previous_envstate</span> <span class="o">=</span> <span class="n">envstate</span>
+            <span class="c1"># Epsilon-greedy action selection</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">epsilon</span><span class="p">:</span>
+                <span class="n">action</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">qmaze</span><span class="o">.</span><span class="n">valid_actions</span><span class="p">())</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Use the model to predict the best action</span>
+                <span class="c1"># Reshape if necessary based on model input expectations</span>
+                <span class="n">action</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">previous_envstate</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+            <span class="c1"># Apply the action</span>
+            <span class="n">envstate</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">game_status</span> <span class="o">=</span> <span class="n">qmaze</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+            
+            <span class="k">if</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s1">&#39;win&#39;</span><span class="p">:</span>
+                <span class="n">win_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">game_over</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">elif</span> <span class="n">game_status</span> <span class="o">==</span> <span class="s1">&#39;lose&#39;</span><span class="p">:</span>
+                <span class="n">win_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+                <span class="n">game_over</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">game_over</span> <span class="o">=</span> <span class="kc">False</span>
+
+            <span class="c1"># Store the episode in experience replay</span>
+            <span class="n">episode</span> <span class="o">=</span> <span class="p">[</span><span class="n">previous_envstate</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">envstate</span><span class="p">,</span> <span class="n">game_over</span><span class="p">]</span>
+            <span class="n">experience</span><span class="o">.</span><span class="n">remember</span><span class="p">(</span><span class="n">episode</span><span class="p">)</span>
+            <span class="n">n_episodes</span> <span class="o">+=</span> <span class="mi">1</span>
+
+            <span class="c1"># Train the model using the experience replay buffer</span>
+            <span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">experience</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">data_size</span><span class="p">)</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># Update win rate</span>
+        <span class="n">win_rate</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">win_history</span><span class="p">[</span><span class="o">-</span><span class="n">hsize</span><span class="p">:])</span> <span class="o">/</span> <span class="n">hsize</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">win_history</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">hsize</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Print progress</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Epoch: </span><span class="si">{</span><span class="n">epoch</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">n_epoch</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2"> | Loss: </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> | Episodes: </span><span class="si">{</span><span class="n">n_episodes</span><span class="si">}</span><span class="s2"> | Win rate: </span><span class="si">{</span><span class="n">win_rate</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Epsilon decay</span>
+        <span class="k">if</span> <span class="n">win_rate</span> <span class="o">&gt;</span> <span class="mf">0.9</span><span class="p">:</span>
+            <span class="n">epsilon</span> <span class="o">=</span> <span class="mf">0.05</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">epsilon</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">epsilon</span> <span class="o">*</span> <span class="mf">0.995</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+
+        <span class="c1"># Completion check</span>
+        <span class="k">if</span> <span class="n">win_rate</span> <span class="o">&gt;=</span> <span class="mf">1.0</span> <span class="ow">and</span> <span class="n">completion_check</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qmaze</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reached 100% win rate at epoch </span><span class="si">{</span><span class="n">epoch</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">break</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[18]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">qmaze</span> <span class="o">=</span> <span class="n">TreasureMaze</span><span class="p">(</span><span class="n">maze</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">qmaze</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult">
+<pre>&lt;matplotlib.image.AxesImage at 0x71b98cdbf150&gt;</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output">
+<img alt="No description has been provided for this image" src="javascript://"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<p>In the next code block, you will build your model using the <b>build_model</b> function and train it using deep Q-learning. Note: This step takes several minutes to fully run.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-danger" style="color: #333333;">
+<b>WARNING</b>  If you did not attempt the assignment, the code <b>will</b> error out at this section.
+ </div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[19]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">qmaze</span> <span class="o">=</span> <span class="n">TreasureMaze</span><span class="p">(</span><span class="n">maze</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">build_model</span><span class="p">(</span><span class="n">maze</span><span class="p">)</span>
+<span class="n">qtrain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">maze</span><span class="p">,</span> <span class="n">n_epoch</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">max_memory</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">data_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output">
+<pre>WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1787020697.265687    3223 service.cc:146] XLA service 0x71b8d0004480 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1787020697.265711    3223 service.cc:154]   StreamExecutor device (0): Tesla T4, Compute Capability 7.5
+I0000 00:00:1787020697.964642    3223 device_compiler.h:188] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output">
+<pre>Epoch: 000/999 | Loss: 0.0019 | Episodes: 147 | Win rate: 0.000
+Epoch: 001/999 | Loss: 0.0015 | Episodes: 146 | Win rate: 0.000
+Epoch: 002/999 | Loss: 0.0022 | Episodes: 49 | Win rate: 0.000
+Epoch: 003/999 | Loss: 0.0017 | Episodes: 157 | Win rate: 0.000
+Epoch: 004/999 | Loss: 0.0104 | Episodes: 145 | Win rate: 0.000
+Epoch: 005/999 | Loss: 0.0013 | Episodes: 151 | Win rate: 0.000
+Epoch: 006/999 | Loss: 0.0013 | Episodes: 148 | Win rate: 0.000
+Epoch: 007/999 | Loss: 0.0029 | Episodes: 94 | Win rate: 0.000
+Epoch: 008/999 | Loss: 0.0105 | Episodes: 144 | Win rate: 0.000
+Epoch: 009/999 | Loss: 0.0021 | Episodes: 127 | Win rate: 0.000
+Epoch: 010/999 | Loss: 0.0011 | Episodes: 47 | Win rate: 0.000
+Epoch: 011/999 | Loss: 0.0077 | Episodes: 139 | Win rate: 0.000
+Epoch: 012/999 | Loss: 0.0018 | Episodes: 127 | Win rate: 0.000
+Epoch: 013/999 | Loss: 0.0022 | Episodes: 159 | Win rate: 0.000
+Epoch: 014/999 | Loss: 0.0021 | Episodes: 154 | Win rate: 0.000
+Epoch: 015/999 | Loss: 0.0074 | Episodes: 39 | Win rate: 0.000
+Epoch: 016/999 | Loss: 0.0020 | Episodes: 3 | Win rate: 0.000
+Epoch: 017/999 | Loss: 0.0018 | Episodes: 116 | Win rate: 0.000
+Epoch: 018/999 | Loss: 0.0013 | Episodes: 151 | Win rate: 0.000
+Epoch: 019/999 | Loss: 0.0015 | Episodes: 150 | Win rate: 0.000
+Epoch: 020/999 | Loss: 0.0015 | Episodes: 145 | Win rate: 0.000
+Epoch: 021/999 | Loss: 0.0018 | Episodes: 159 | Win rate: 0.000
+Epoch: 022/999 | Loss: 0.0016 | Episodes: 150 | Win rate: 0.000
+Epoch: 023/999 | Loss: 0.0014 | Episodes: 144 | Win rate: 0.000
+Epoch: 024/999 | Loss: 0.0023 | Episodes: 150 | Win rate: 0.000
+Epoch: 025/999 | Loss: 0.0019 | Episodes: 108 | Win rate: 0.000
+Epoch: 026/999 | Loss: 0.0017 | Episodes: 149 | Win rate: 0.000
+Epoch: 027/999 | Loss: 0.0014 | Episodes: 140 | Win rate: 0.000
+Epoch: 028/999 | Loss: 0.0017 | Episodes: 127 | Win rate: 0.000
+Epoch: 029/999 | Loss: 0.0018 | Episodes: 148 | Win rate: 0.000
+Epoch: 030/999 | Loss: 0.0016 | Episodes: 134 | Win rate: 0.000
+Epoch: 031/999 | Loss: 0.0011 | Episodes: 145 | Win rate: 0.344
+Epoch: 032/999 | Loss: 0.0013 | Episodes: 122 | Win rate: 0.375
+Epoch: 033/999 | Loss: 0.0021 | Episodes: 147 | Win rate: 0.375
+Epoch: 034/999 | Loss: 0.0008 | Episodes: 151 | Win rate: 0.344
+Epoch: 035/999 | Loss: 0.0009 | Episodes: 147 | Win rate: 0.344
+Epoch: 036/999 | Loss: 0.0008 | Episodes: 51 | Win rate: 0.375
+Epoch: 037/999 | Loss: 0.0012 | Episodes: 41 | Win rate: 0.406
+Epoch: 038/999 | Loss: 0.0018 | Episodes: 34 | Win rate: 0.438
+Epoch: 039/999 | Loss: 0.0016 | Episodes: 3 | Win rate: 0.438
+Epoch: 040/999 | Loss: 0.0009 | Episodes: 150 | Win rate: 0.438
+Epoch: 041/999 | Loss: 0.0015 | Episodes: 151 | Win rate: 0.406
+Epoch: 042/999 | Loss: 0.0027 | Episodes: 2 | Win rate: 0.406
+Epoch: 043/999 | Loss: 0.0024 | Episodes: 139 | Win rate: 0.406
+Epoch: 044/999 | Loss: 0.0012 | Episodes: 11 | Win rate: 0.406
+Epoch: 045/999 | Loss: 0.0017 | Episodes: 150 | Win rate: 0.406
+Epoch: 046/999 | Loss: 0.0013 | Episodes: 1 | Win rate: 0.438
+Epoch: 047/999 | Loss: 0.0020 | Episodes: 150 | Win rate: 0.406
+Epoch: 048/999 | Loss: 0.0017 | Episodes: 149 | Win rate: 0.375
+Epoch: 049/999 | Loss: 0.0015 | Episodes: 162 | Win rate: 0.344
+Epoch: 050/999 | Loss: 0.0022 | Episodes: 35 | Win rate: 0.375
+Epoch: 051/999 | Loss: 0.0008 | Episodes: 144 | Win rate: 0.375
+Epoch: 052/999 | Loss: 0.0018 | Episodes: 16 | Win rate: 0.406
+Epoch: 053/999 | Loss: 0.0035 | Episodes: 34 | Win rate: 0.438
+Epoch: 054/999 | Loss: 0.0031 | Episodes: 66 | Win rate: 0.469
+Epoch: 055/999 | Loss: 0.0034 | Episodes: 37 | Win rate: 0.500
+Epoch: 056/999 | Loss: 0.0021 | Episodes: 153 | Win rate: 0.500
+Epoch: 057/999 | Loss: 0.0022 | Episodes: 147 | Win rate: 0.469
+Epoch: 058/999 | Loss: 0.0021 | Episodes: 1 | Win rate: 0.500
+Epoch: 059/999 | Loss: 0.0017 | Episodes: 126 | Win rate: 0.531
+Epoch: 060/999 | Loss: 0.0023 | Episodes: 153 | Win rate: 0.500
+Epoch: 061/999 | Loss: 0.0011 | Episodes: 149 | Win rate: 0.500
+Epoch: 062/999 | Loss: 0.0021 | Episodes: 6 | Win rate: 0.500
+Epoch: 063/999 | Loss: 0.0014 | Episodes: 147 | Win rate: 0.500
+Epoch: 064/999 | Loss: 0.0012 | Episodes: 114 | Win rate: 0.500
+Epoch: 065/999 | Loss: 0.0012 | Episodes: 143 | Win rate: 0.500
+Epoch: 066/999 | Loss: 0.0012 | Episodes: 150 | Win rate: 0.500
+Epoch: 067/999 | Loss: 0.0007 | Episodes: 4 | Win rate: 0.531
+Epoch: 068/999 | Loss: 0.0018 | Episodes: 106 | Win rate: 0.531
+Epoch: 069/999 | Loss: 0.0013 | Episodes: 129 | Win rate: 0.531
+Epoch: 070/999 | Loss: 0.0017 | Episodes: 142 | Win rate: 0.500
+Epoch: 071/999 | Loss: 0.0014 | Episodes: 54 | Win rate: 0.500
+Epoch: 072/999 | Loss: 0.0013 | Episodes: 57 | Win rate: 0.531
+Epoch: 073/999 | Loss: 0.0013 | Episodes: 20 | Win rate: 0.562
+Epoch: 074/999 | Loss: 0.0016 | Episodes: 5 | Win rate: 0.562
+Epoch: 075/999 | Loss: 0.0014 | Episodes: 145 | Win rate: 0.562
+Epoch: 076/999 | Loss: 0.0013 | Episodes: 13 | Win rate: 0.562
+Epoch: 077/999 | Loss: 0.0017 | Episodes: 161 | Win rate: 0.562
+Epoch: 078/999 | Loss: 0.0022 | Episodes: 44 | Win rate: 0.562
+Epoch: 079/999 | Loss: 0.0014 | Episodes: 141 | Win rate: 0.562
+Epoch: 080/999 | Loss: 0.0018 | Episodes: 12 | Win rate: 0.594
+Epoch: 081/999 | Loss: 0.0017 | Episodes: 151 | Win rate: 0.594
+Epoch: 082/999 | Loss: 0.0013 | Episodes: 144 | Win rate: 0.562
+Epoch: 083/999 | Loss: 0.0015 | Episodes: 5 | Win rate: 0.594
+Epoch: 084/999 | Loss: 0.0015 | Episodes: 82 | Win rate: 0.594
+Epoch: 085/999 | Loss: 0.0018 | Episodes: 39 | Win rate: 0.594
+Epoch: 086/999 | Loss: 0.0015 | Episodes: 139 | Win rate: 0.562
+Epoch: 087/999 | Loss: 0.0018 | Episodes: 104 | Win rate: 0.562
+Epoch: 088/999 | Loss: 0.0011 | Episodes: 139 | Win rate: 0.562
+Epoch: 089/999 | Loss: 0.0017 | Episodes: 65 | Win rate: 0.594
+Epoch: 090/999 | Loss: 0.0020 | Episodes: 150 | Win rate: 0.562
+Epoch: 091/999 | Loss: 0.0020 | Episodes: 13 | Win rate: 0.562
+Epoch: 092/999 | Loss: 0.0015 | Episodes: 90 | Win rate: 0.594
+Epoch: 093/999 | Loss: 0.0020 | Episodes: 69 | Win rate: 0.625
+Epoch: 094/999 | Loss: 0.0016 | Episodes: 145 | Win rate: 0.594
+Epoch: 095/999 | Loss: 0.0020 | Episodes: 139 | Win rate: 0.594
+Epoch: 096/999 | Loss: 0.0011 | Episodes: 11 | Win rate: 0.594
+Epoch: 097/999 | Loss: 0.0010 | Episodes: 3 | Win rate: 0.625
+Epoch: 098/999 | Loss: 0.0025 | Episodes: 58 | Win rate: 0.656
+Epoch: 099/999 | Loss: 0.0013 | Episodes: 1 | Win rate: 0.656
+Epoch: 100/999 | Loss: 0.0015 | Episodes: 34 | Win rate: 0.656
+Epoch: 101/999 | Loss: 0.0027 | Episodes: 31 | Win rate: 0.656
+Epoch: 102/999 | Loss: 0.0017 | Episodes: 95 | Win rate: 0.688
+Epoch: 103/999 | Loss: 0.0020 | Episodes: 67 | Win rate: 0.688
+Epoch: 104/999 | Loss: 0.0017 | Episodes: 35 | Win rate: 0.688
+Epoch: 105/999 | Loss: 0.0017 | Episodes: 144 | Win rate: 0.656
+Epoch: 106/999 | Loss: 0.0023 | Episodes: 100 | Win rate: 0.656
+Epoch: 107/999 | Loss: 0.0021 | Episodes: 26 | Win rate: 0.688
+Epoch: 108/999 | Loss: 0.0016 | Episodes: 145 | Win rate: 0.656
+Epoch: 109/999 | Loss: 0.0019 | Episodes: 3 | Win rate: 0.688
+Epoch: 110/999 | Loss: 0.0021 | Episodes: 70 | Win rate: 0.688
+Epoch: 111/999 | Loss: 0.0022 | Episodes: 51 | Win rate: 0.719
+Epoch: 112/999 | Loss: 0.0016 | Episodes: 68 | Win rate: 0.719
+Epoch: 113/999 | Loss: 0.0023 | Episodes: 92 | Win rate: 0.750
+Epoch: 114/999 | Loss: 0.0020 | Episodes: 71 | Win rate: 0.781
+Epoch: 115/999 | Loss: 0.0022 | Episodes: 148 | Win rate: 0.750
+Epoch: 116/999 | Loss: 0.0014 | Episodes: 142 | Win rate: 0.719
+Epoch: 117/999 | Loss: 0.0014 | Episodes: 150 | Win rate: 0.688
+Epoch: 118/999 | Loss: 0.0018 | Episodes: 14 | Win rate: 0.719
+Epoch: 119/999 | Loss: 0.0015 | Episodes: 141 | Win rate: 0.688
+Epoch: 120/999 | Loss: 0.0019 | Episodes: 138 | Win rate: 0.688
+Epoch: 121/999 | Loss: 0.0016 | Episodes: 10 | Win rate: 0.688
+Epoch: 122/999 | Loss: 0.0013 | Episodes: 34 | Win rate: 0.719
+Epoch: 123/999 | Loss: 0.0017 | Episodes: 154 | Win rate: 0.719
+Epoch: 124/999 | Loss: 0.0010 | Episodes: 2 | Win rate: 0.719
+Epoch: 125/999 | Loss: 0.0014 | Episodes: 93 | Win rate: 0.719
+Epoch: 126/999 | Loss: 0.0012 | Episodes: 152 | Win rate: 0.750
+Epoch: 127/999 | Loss: 0.0013 | Episodes: 141 | Win rate: 0.750
+Epoch: 128/999 | Loss: 0.0013 | Episodes: 140 | Win rate: 0.719
+Epoch: 129/999 | Loss: 0.0010 | Episodes: 144 | Win rate: 0.688
+Epoch: 130/999 | Loss: 0.0006 | Episodes: 46 | Win rate: 0.688
+Epoch: 131/999 | Loss: 0.0014 | Episodes: 14 | Win rate: 0.688
+Epoch: 132/999 | Loss: 0.0019 | Episodes: 143 | Win rate: 0.656
+Epoch: 133/999 | Loss: 0.0015 | Episodes: 37 | Win rate: 0.656
+Epoch: 134/999 | Loss: 0.0007 | Episodes: 77 | Win rate: 0.656
+Epoch: 135/999 | Loss: 0.0010 | Episodes: 151 | Win rate: 0.625
+Epoch: 136/999 | Loss: 0.0018 | Episodes: 58 | Win rate: 0.625
+Epoch: 137/999 | Loss: 0.0015 | Episodes: 10 | Win rate: 0.656
+Epoch: 138/999 | Loss: 0.0016 | Episodes: 162 | Win rate: 0.656
+Epoch: 139/999 | Loss: 0.0013 | Episodes: 27 | Win rate: 0.656
+Epoch: 140/999 | Loss: 0.0017 | Episodes: 26 | Win rate: 0.688
+Epoch: 141/999 | Loss: 0.0018 | Episodes: 114 | Win rate: 0.688
+Epoch: 142/999 | Loss: 0.0012 | Episodes: 11 | Win rate: 0.688
+Epoch: 143/999 | Loss: 0.0018 | Episodes: 2 | Win rate: 0.688
+Epoch: 144/999 | Loss: 0.0021 | Episodes: 148 | Win rate: 0.656
+Epoch: 145/999 | Loss: 0.0016 | Episodes: 39 | Win rate: 0.656
+Epoch: 146/999 | Loss: 0.0020 | Episodes: 146 | Win rate: 0.625
+Epoch: 147/999 | Loss: 0.0016 | Episodes: 2 | Win rate: 0.656
+Epoch: 148/999 | Loss: 0.0018 | Episodes: 1 | Win rate: 0.688
+Epoch: 149/999 | Loss: 0.0027 | Episodes: 26 | Win rate: 0.719
+Epoch: 150/999 | Loss: 0.0020 | Episodes: 16 | Win rate: 0.719
+Epoch: 151/999 | Loss: 0.0018 | Episodes: 11 | Win rate: 0.750
+Epoch: 152/999 | Loss: 0.0020 | Episodes: 5 | Win rate: 0.781
+Epoch: 153/999 | Loss: 0.0015 | Episodes: 139 | Win rate: 0.750
+Epoch: 154/999 | Loss: 0.0017 | Episodes: 39 | Win rate: 0.750
+Epoch: 155/999 | Loss: 0.0019 | Episodes: 102 | Win rate: 0.750
+Epoch: 156/999 | Loss: 0.0012 | Episodes: 23 | Win rate: 0.750
+Epoch: 157/999 | Loss: 0.0017 | Episodes: 2 | Win rate: 0.750
+Epoch: 158/999 | Loss: 0.0018 | Episodes: 144 | Win rate: 0.719
+Epoch: 159/999 | Loss: 0.0015 | Episodes: 32 | Win rate: 0.750
+Epoch: 160/999 | Loss: 0.0010 | Episodes: 20 | Win rate: 0.781
+Epoch: 161/999 | Loss: 0.0016 | Episodes: 12 | Win rate: 0.812
+Epoch: 162/999 | Loss: 0.0016 | Episodes: 11 | Win rate: 0.812
+Epoch: 163/999 | Loss: 0.0008 | Episodes: 142 | Win rate: 0.781
+Epoch: 164/999 | Loss: 0.0011 | Episodes: 26 | Win rate: 0.812
+Epoch: 165/999 | Loss: 0.0025 | Episodes: 74 | Win rate: 0.812
+Epoch: 166/999 | Loss: 0.0011 | Episodes: 9 | Win rate: 0.812
+Epoch: 167/999 | Loss: 0.0014 | Episodes: 19 | Win rate: 0.844
+Epoch: 168/999 | Loss: 0.0016 | Episodes: 23 | Win rate: 0.844
+Epoch: 169/999 | Loss: 0.0023 | Episodes: 4 | Win rate: 0.844
+Epoch: 170/999 | Loss: 0.0013 | Episodes: 14 | Win rate: 0.844
+Epoch: 171/999 | Loss: 0.0015 | Episodes: 139 | Win rate: 0.812
+Epoch: 172/999 | Loss: 0.0015 | Episodes: 17 | Win rate: 0.812
+Epoch: 173/999 | Loss: 0.0015 | Episodes: 145 | Win rate: 0.781
+Epoch: 174/999 | Loss: 0.0018 | Episodes: 143 | Win rate: 0.750
+Epoch: 175/999 | Loss: 0.0016 | Episodes: 38 | Win rate: 0.750
+Epoch: 176/999 | Loss: 0.0009 | Episodes: 41 | Win rate: 0.781
+Epoch: 177/999 | Loss: 0.0010 | Episodes: 25 | Win rate: 0.781
+Epoch: 178/999 | Loss: 0.0012 | Episodes: 29 | Win rate: 0.812
+Epoch: 179/999 | Loss: 0.0010 | Episodes: 8 | Win rate: 0.812
+Epoch: 180/999 | Loss: 0.0012 | Episodes: 26 | Win rate: 0.812
+Epoch: 181/999 | Loss: 0.0015 | Episodes: 22 | Win rate: 0.812
+Epoch: 182/999 | Loss: 0.0015 | Episodes: 17 | Win rate: 0.812
+Epoch: 183/999 | Loss: 0.0023 | Episodes: 144 | Win rate: 0.781
+Epoch: 184/999 | Loss: 0.0015 | Episodes: 76 | Win rate: 0.781
+Epoch: 185/999 | Loss: 0.0015 | Episodes: 19 | Win rate: 0.812
+Epoch: 186/999 | Loss: 0.0006 | Episodes: 49 | Win rate: 0.812
+Epoch: 187/999 | Loss: 0.0012 | Episodes: 113 | Win rate: 0.812
+Epoch: 188/999 | Loss: 0.0014 | Episodes: 69 | Win rate: 0.812
+Epoch: 189/999 | Loss: 0.0008 | Episodes: 17 | Win rate: 0.812
+Epoch: 190/999 | Loss: 0.0017 | Episodes: 104 | Win rate: 0.844
+Epoch: 191/999 | Loss: 0.0014 | Episodes: 3 | Win rate: 0.844
+Epoch: 192/999 | Loss: 0.0018 | Episodes: 19 | Win rate: 0.844
+Epoch: 193/999 | Loss: 0.0021 | Episodes: 59 | Win rate: 0.844
+Epoch: 194/999 | Loss: 0.0017 | Episodes: 143 | Win rate: 0.812
+Epoch: 195/999 | Loss: 0.0021 | Episodes: 123 | Win rate: 0.844
+Epoch: 196/999 | Loss: 0.0021 | Episodes: 142 | Win rate: 0.812
+Epoch: 197/999 | Loss: 0.0011 | Episodes: 6 | Win rate: 0.812
+Epoch: 198/999 | Loss: 0.0016 | Episodes: 97 | Win rate: 0.812
+Epoch: 199/999 | Loss: 0.0018 | Episodes: 78 | Win rate: 0.812
+Epoch: 200/999 | Loss: 0.0024 | Episodes: 102 | Win rate: 0.812
+Epoch: 201/999 | Loss: 0.0018 | Episodes: 43 | Win rate: 0.812
+Epoch: 202/999 | Loss: 0.0016 | Episodes: 40 | Win rate: 0.812
+Epoch: 203/999 | Loss: 0.0017 | Episodes: 26 | Win rate: 0.844
+Epoch: 204/999 | Loss: 0.0011 | Episodes: 139 | Win rate: 0.812
+Epoch: 205/999 | Loss: 0.0013 | Episodes: 50 | Win rate: 0.844
+Epoch: 206/999 | Loss: 0.0015 | Episodes: 39 | Win rate: 0.875
+Epoch: 207/999 | Loss: 0.0013 | Episodes: 20 | Win rate: 0.875
+Epoch: 208/999 | Loss: 0.0016 | Episodes: 32 | Win rate: 0.875
+Epoch: 209/999 | Loss: 0.0029 | Episodes: 137 | Win rate: 0.844
+Epoch: 210/999 | Loss: 0.0015 | Episodes: 30 | Win rate: 0.844
+Epoch: 211/999 | Loss: 0.0017 | Episodes: 93 | Win rate: 0.844
+Epoch: 212/999 | Loss: 0.0011 | Episodes: 1 | Win rate: 0.844
+Epoch: 213/999 | Loss: 0.0017 | Episodes: 55 | Win rate: 0.844
+Epoch: 214/999 | Loss: 0.0016 | Episodes: 50 | Win rate: 0.844
+Epoch: 215/999 | Loss: 0.0009 | Episodes: 8 | Win rate: 0.875
+Epoch: 216/999 | Loss: 0.0019 | Episodes: 53 | Win rate: 0.875
+Epoch: 217/999 | Loss: 0.0014 | Episodes: 62 | Win rate: 0.875
+Epoch: 218/999 | Loss: 0.0015 | Episodes: 44 | Win rate: 0.875
+Epoch: 219/999 | Loss: 0.0012 | Episodes: 40 | Win rate: 0.875
+Epoch: 220/999 | Loss: 0.0013 | Episodes: 11 | Win rate: 0.875
+Epoch: 221/999 | Loss: 0.0027 | Episodes: 113 | Win rate: 0.875
+Epoch: 222/999 | Loss: 0.0013 | Episodes: 43 | Win rate: 0.875
+Epoch: 223/999 | Loss: 0.0018 | Episodes: 6 | Win rate: 0.875
+Epoch: 224/999 | Loss: 0.0017 | Episodes: 37 | Win rate: 0.875
+Epoch: 225/999 | Loss: 0.0019 | Episodes: 7 | Win rate: 0.875
+Epoch: 226/999 | Loss: 0.0019 | Episodes: 15 | Win rate: 0.906
+Epoch: 227/999 | Loss: 0.0026 | Episodes: 29 | Win rate: 0.906
+Epoch: 228/999 | Loss: 0.0019 | Episodes: 2 | Win rate: 0.938
+Epoch: 229/999 | Loss: 0.0011 | Episodes: 14 | Win rate: 0.938
+Epoch: 230/999 | Loss: 0.0016 | Episodes: 13 | Win rate: 0.938
+Epoch: 231/999 | Loss: 0.0009 | Episodes: 64 | Win rate: 0.938
+Epoch: 232/999 | Loss: 0.0017 | Episodes: 9 | Win rate: 0.938
+Epoch: 233/999 | Loss: 0.0017 | Episodes: 15 | Win rate: 0.938
+Epoch: 234/999 | Loss: 0.0013 | Episodes: 51 | Win rate: 0.938
+Epoch: 235/999 | Loss: 0.0012 | Episodes: 15 | Win rate: 0.938
+Epoch: 236/999 | Loss: 0.0015 | Episodes: 94 | Win rate: 0.969
+Epoch: 237/999 | Loss: 0.0017 | Episodes: 1 | Win rate: 0.969
+Epoch: 238/999 | Loss: 0.0007 | Episodes: 139 | Win rate: 0.938
+Epoch: 239/999 | Loss: 0.0017 | Episodes: 14 | Win rate: 0.938
+Epoch: 240/999 | Loss: 0.0015 | Episodes: 29 | Win rate: 0.938
+Epoch: 241/999 | Loss: 0.0015 | Episodes: 17 | Win rate: 0.969
+Epoch: 242/999 | Loss: 0.0014 | Episodes: 59 | Win rate: 0.969
+Epoch: 243/999 | Loss: 0.0015 | Episodes: 2 | Win rate: 0.969
+Epoch: 244/999 | Loss: 0.0010 | Episodes: 27 | Win rate: 0.969
+Epoch: 245/999 | Loss: 0.0011 | Episodes: 1 | Win rate: 0.969
+Epoch: 246/999 | Loss: 0.0013 | Episodes: 15 | Win rate: 0.969
+Epoch: 247/999 | Loss: 0.0015 | Episodes: 98 | Win rate: 0.969
+Epoch: 248/999 | Loss: 0.0011 | Episodes: 14 | Win rate: 0.969
+Epoch: 249/999 | Loss: 0.0017 | Episodes: 21 | Win rate: 0.969
+Epoch: 250/999 | Loss: 0.0009 | Episodes: 25 | Win rate: 0.969
+Epoch: 251/999 | Loss: 0.0011 | Episodes: 17 | Win rate: 0.969
+Epoch: 252/999 | Loss: 0.0014 | Episodes: 31 | Win rate: 0.969
+Epoch: 253/999 | Loss: 0.0008 | Episodes: 10 | Win rate: 0.969
+Epoch: 254/999 | Loss: 0.0008 | Episodes: 32 | Win rate: 0.969
+Epoch: 255/999 | Loss: 0.0003 | Episodes: 23 | Win rate: 0.969
+Epoch: 256/999 | Loss: 0.0007 | Episodes: 29 | Win rate: 0.969
+Epoch: 257/999 | Loss: 0.0006 | Episodes: 10 | Win rate: 0.969
+Epoch: 258/999 | Loss: 0.0008 | Episodes: 34 | Win rate: 0.969
+Epoch: 259/999 | Loss: 0.0009 | Episodes: 28 | Win rate: 0.969
+Epoch: 260/999 | Loss: 0.0007 | Episodes: 22 | Win rate: 0.969
+Epoch: 261/999 | Loss: 0.0007 | Episodes: 33 | Win rate: 0.969
+Epoch: 262/999 | Loss: 0.0007 | Episodes: 11 | Win rate: 0.969
+Epoch: 263/999 | Loss: 0.0007 | Episodes: 2 | Win rate: 0.969
+Epoch: 264/999 | Loss: 0.0009 | Episodes: 14 | Win rate: 0.969
+Epoch: 265/999 | Loss: 0.0011 | Episodes: 23 | Win rate: 0.969
+Epoch: 266/999 | Loss: 0.0014 | Episodes: 11 | Win rate: 0.969
+Epoch: 267/999 | Loss: 0.0007 | Episodes: 8 | Win rate: 0.969
+Epoch: 268/999 | Loss: 0.0007 | Episodes: 21 | Win rate: 0.969
+Epoch: 269/999 | Loss: 0.0008 | Episodes: 8 | Win rate: 0.969
+Epoch: 270/999 | Loss: 0.0010 | Episodes: 14 | Win rate: 1.000
+Epoch: 271/999 | Loss: 0.0008 | Episodes: 5 | Win rate: 1.000
+Epoch: 272/999 | Loss: 0.0004 | Episodes: 13 | Win rate: 1.000
+Epoch: 273/999 | Loss: 0.0008 | Episodes: 3 | Win rate: 1.000
+Epoch: 274/999 | Loss: 0.0006 | Episodes: 7 | Win rate: 1.000
+Epoch: 275/999 | Loss: 0.0006 | Episodes: 19 | Win rate: 1.000
+Epoch: 276/999 | Loss: 0.0008 | Episodes: 33 | Win rate: 1.000
+Epoch: 277/999 | Loss: 0.0012 | Episodes: 32 | Win rate: 1.000
+Epoch: 278/999 | Loss: 0.0002 | Episodes: 15 | Win rate: 1.000
+Epoch: 279/999 | Loss: 0.0004 | Episodes: 26 | Win rate: 1.000
+Epoch: 280/999 | Loss: 0.0005 | Episodes: 26 | Win rate: 1.000
+Epoch: 281/999 | Loss: 0.0007 | Episodes: 8 | Win rate: 1.000
+Epoch: 282/999 | Loss: 0.0006 | Episodes: 21 | Win rate: 1.000
+Epoch: 283/999 | Loss: 0.0005 | Episodes: 11 | Win rate: 1.000
+Epoch: 284/999 | Loss: 0.0007 | Episodes: 9 | Win rate: 1.000
+Epoch: 285/999 | Loss: 0.0008 | Episodes: 4 | Win rate: 1.000
+Epoch: 286/999 | Loss: 0.0006 | Episodes: 10 | Win rate: 1.000
+Epoch: 287/999 | Loss: 0.0002 | Episodes: 27 | Win rate: 1.000
+Epoch: 288/999 | Loss: 0.0011 | Episodes: 26 | Win rate: 1.000
+Epoch: 289/999 | Loss: 0.0004 | Episodes: 9 | Win rate: 1.000
+Epoch: 290/999 | Loss: 0.0004 | Episodes: 10 | Win rate: 1.000
+Epoch: 291/999 | Loss: 0.0003 | Episodes: 10 | Win rate: 1.000
+Epoch: 292/999 | Loss: 0.0001 | Episodes: 43 | Win rate: 1.000
+Epoch: 293/999 | Loss: 0.0003 | Episodes: 27 | Win rate: 1.000
+Epoch: 294/999 | Loss: 0.0008 | Episodes: 6 | Win rate: 1.000
+Epoch: 295/999 | Loss: 0.0001 | Episodes: 9 | Win rate: 1.000
+Epoch: 296/999 | Loss: 0.0001 | Episodes: 15 | Win rate: 1.000
+Epoch: 297/999 | Loss: 0.0001 | Episodes: 9 | Win rate: 1.000
+Epoch: 298/999 | Loss: 0.0001 | Episodes: 7 | Win rate: 1.000
+Epoch: 299/999 | Loss: 0.0003 | Episodes: 24 | Win rate: 1.000
+Epoch: 300/999 | Loss: 0.0006 | Episodes: 26 | Win rate: 1.000
+Epoch: 301/999 | Loss: 0.0008 | Episodes: 22 | Win rate: 1.000
+Epoch: 302/999 | Loss: 0.0005 | Episodes: 17 | Win rate: 1.000
+Epoch: 303/999 | Loss: 0.0002 | Episodes: 20 | Win rate: 1.000
+Epoch: 304/999 | Loss: 0.0001 | Episodes: 15 | Win rate: 1.000
+Epoch: 305/999 | Loss: 0.0004 | Episodes: 4 | Win rate: 1.000
+Epoch: 306/999 | Loss: 0.0004 | Episodes: 1 | Win rate: 1.000
+Epoch: 307/999 | Loss: 0.0004 | Episodes: 28 | Win rate: 1.000
+Epoch: 308/999 | Loss: 0.0001 | Episodes: 20 | Win rate: 1.000
+Epoch: 309/999 | Loss: 0.0001 | Episodes: 26 | Win rate: 1.000
+Epoch: 310/999 | Loss: 0.0006 | Episodes: 28 | Win rate: 1.000
+Epoch: 311/999 | Loss: 0.0001 | Episodes: 1 | Win rate: 1.000
+Epoch: 312/999 | Loss: 0.0001 | Episodes: 30 | Win rate: 1.000
+Reached 100% win rate at epoch 312
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<div class="alert alert-block alert-warning" style="color:black;">
+<b>Note: </b> This cell will check to see if the model passes the completion check. Note: This could take several minutes.
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[20]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">completion_check</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qmaze</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">qmaze</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[20]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult">
+<pre>&lt;matplotlib.image.AxesImage at 0x71b8f614cbd0&gt;</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output">
+<img alt="No description has been provided for this image" src="javascript://"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<p>This cell will test your model for one game. It will start the pirate at the top-left corner and run <b>play_game()</b>. The agent should find a path from the starting position to the target (treasure). The treasure is located in the bottom-right corner.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&#160;[21]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">pirate_start</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">play_game</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qmaze</span><span class="p">,</span> <span class="n">pirate_start</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">qmaze</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult">
+<pre>&lt;matplotlib.image.AxesImage at 0x71b8ec26d310&gt;</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output">
+<img alt="No description has been provided for this image" src="javascript://"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput">
+<h2>Save and Submit Your Work<a rel="noopener" class="anchor-link" href="#Save-and-Submit-Your-Work">&#182;</a></h2><div class="alert alert-block alert-info" style="color:black;">
+<b>Hint:</b> To use the markdown block below, double click in the <b>Type Markdown and LaTeX:  &#120572;2</b> block below, to turn it back to html, Run the cell.
+</div>
+<p>After you have finished creating the code for your notebook, save your work.
+Make sure that your notebook contains your name in the filename (e.g. Doe_Jane_ProjectTwo.html). Download this file as an .html file clicking on <em><strong>file</strong></em> in <em>Jupyter Notebook</em>, navigating down to <em><strong>Download as</strong></em> and clicking on <em><strong>.html</strong></em>.
+Download a copy of your .html file and submit it to Brightspace.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+<script type="module" src="https://s.brightspace.com/lib/bsi/2026.11.305/unbundled/mathjax.js"></script><script type="text/javascript">document.addEventListener('DOMContentLoaded', function() {
+			if (document.querySelector('math, .d2l-element, .d2l-cplus-layout') || /\$\$|\\\(|\\\[|\\begin{|\\ref{|\\eqref{/.test(document.body.innerHTML)) {
+				document.querySelectorAll('mspace[linebreak="newline"]').forEach(elm => {
+					elm.setAttribute('style', 'display: block; height: 0.5rem;');
+				});
+
+				document.querySelectorAll('math mmultiscripts > none').forEach(elm => {
+					const mrow = document.createElementNS('http://www.w3.org/1998/Math/MathML', 'mrow');
+					elm.replaceWith(mrow);
+				});
+
+				window.D2L.MathJax.loadMathJax({"renderLatex":false,"outputScale":1.5,"enableMML3Support":false});
+			}
+		});</script><script type="module" src="https://s.brightspace.com/lib/bsi/2026.11.305/unbundled/prism.js"></script><script type="text/javascript">document.addEventListener('DOMContentLoaded', function() {
+					document.querySelectorAll('.d2l-code').forEach(code => {
+						window.D2L.Prism.formatCodeElement(code);
+					});
+				});</script><script type="module" src="https://s.brightspace.com/lib/bsi/2026.11.305/unbundled/embeds.js"></script><script type="text/javascript">document.addEventListener('DOMContentLoaded', function() {
+					window.D2L.EmbedRenderer.renderEmbeds(document.body);
+				});</script></body></html>
